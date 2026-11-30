@@ -1,17 +1,80 @@
-import { useState } from 'react'
+import DistrictMap from "@/components/DistrictMap";
 
-import './App.css'
+import {
+    Card,
+    CardHeader,
+    CardTitle,
+    CardDescription,
+    CardContent,
+} from "@/components/ui/card";
 
-function App() {
+import { Badge } from "@/components/ui/badge";
+import { MapPin } from "lucide-react";
 
+const App = () => {
+    return (
+        <div className="min-h-screen bg-slate-100 p-6">
 
-  return (
-    <>
-      <div>
-        <p>West Bengal Map</p>
-      </div>
-    </>
-  )
-}
+            <header className="mb-6">
 
-export default App
+                <div className="flex items-center gap-2">
+
+                    <MapPin className="text-blue-600" />
+
+                    <h1 className="text-3xl font-bold">
+                        Districts of Bengal
+                    </h1>
+
+                    <Badge>West Bengal</Badge>
+
+                </div>
+
+                <p className="mt-2 text-slate-500">
+                    Hover over the districts of Bengal
+                </p>
+
+            </header>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <Card className="lg:col-span-2">
+
+                    <CardHeader>
+                        <CardTitle>Interactive Map</CardTitle>
+
+                        <CardDescription>
+                            Explore West Bengal
+                        </CardDescription>
+                    </CardHeader>
+
+                    <CardContent>
+                        <DistrictMap />
+                    </CardContent>
+
+                </Card>
+
+                <Card>
+
+                    <CardHeader>
+                        <CardTitle>District Information</CardTitle>
+
+                        <CardDescription>
+                            Select a district to view its details
+                        </CardDescription>
+                    </CardHeader>
+
+                    <CardContent>
+                        <p className="text-sm text-slate-500">
+                            No district selected.
+                        </p>
+                    </CardContent>
+
+                </Card>
+
+            </div>
+
+        </div>
+    );
+};
+
+export default App;
