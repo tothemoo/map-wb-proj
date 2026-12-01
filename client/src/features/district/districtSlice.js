@@ -1,25 +1,43 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-    selectedDistrict: null
-}
+    selectedDistrict: null,
+    selectedOfficeId: null
+};
 
 const districtSlice = createSlice({
-    name:"district",
+    name: "district",
 
     initialState,
 
-    reducers:{
-        setSelectedDistrict: (state,action)=>{
+    reducers: {
+
+        setSelectedDistrict: (state, action) => {
             state.selectedDistrict = action.payload;
+            state.selectedOfficeId = null;
         },
 
-        clearSelectedDistrict:(state)=>{
-            state.selectedDistrict = null
-        }
-    }
-})
+        clearSelectedDistrict: (state) => {
+            state.selectedDistrict = null;
+            state.selectedOfficeId = null;
+        },
 
-export const {setSelectedDistrict, clearSelectedDistrict}=districtSlice.actions;
+        setSelectedOffice: (state, action) => {
+            state.selectedOfficeId = action.payload;
+        },
+
+        clearSelectedOffice: (state) => {
+            state.selectedOfficeId = null;
+        }
+
+    }
+});
+
+export const {
+    setSelectedDistrict,
+    clearSelectedDistrict,
+    setSelectedOffice,
+    clearSelectedOffice
+} = districtSlice.actions;
 
 export default districtSlice.reducer;

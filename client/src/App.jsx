@@ -1,7 +1,8 @@
 import DistrictMap from "@/components/DistrictMap";
 
 import DistrictSelector from "./components/DistrictSelector";
-
+import { useSelector } from "react-redux";
+import OfficeDets from "@/components/OfficeDets";
 import {
     Card,
     CardHeader,
@@ -15,6 +16,9 @@ import { MapPin } from "lucide-react";
 import DistrictDetails from "./components/DistrictDetails";
 
 const App = () => {
+    const selectedOfficeId = useSelector(
+    (state) => state.district.selectedOfficeId
+);
     return (
         <div className="min-h-screen bg-slate-100 p-6">
 
@@ -62,19 +66,37 @@ const App = () => {
 
                 <Card>
 
-                    <CardHeader>
-                        <CardTitle>District Information</CardTitle>
+    <CardHeader>
 
-                        <CardDescription>
-                            Select a district to view its details
-                        </CardDescription>
-                    </CardHeader>
+        <CardTitle>
+            {
+                selectedOfficeId
+                    ? "Office Information"
+                    : "District Information"
+            }
+        </CardTitle>
 
-                    <CardContent>
-                        <DistrictDetails/>
-                    </CardContent>
+        <CardDescription>
+            {
+                selectedOfficeId
+                    ? "Details of the selected office"
+                    : "Select a district to view its details"
+            }
+        </CardDescription>
 
-                </Card>
+    </CardHeader>
+
+    <CardContent>
+
+        {
+            selectedOfficeId
+                ? <OfficeDets />
+                : <DistrictDetails />
+        }
+
+    </CardContent>
+
+</Card>
 
             </div>
 
