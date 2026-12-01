@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { MapContainer, TileLayer, GeoJSON } from "react-leaflet";
 import { useDispatch, useSelector } from "react-redux";
 import FitMapBounds from "@/components/FitMapBounds";
+import MapController from "@/components/MapController";
 
 import { setSelectedDistrict } from "@/features/district/districtSlice";
 
@@ -13,6 +14,7 @@ const DistrictMap = () => {
 
     const [districtBoundaries, setDistrictBoundaries] = useState(null);
     const [hoveredDistrict, setHoveredDistrict] = useState(null);
+
 
 
     const position = [24.5, 88.0];
@@ -45,8 +47,7 @@ const DistrictMap = () => {
     const getDistrictName = (feature)=>{
         return feature.properties.dtname;
     }
-
-    const handleDistrict=(feature, layer)=>{
+         const handleDistrict=(feature, layer)=>{
         const districtName = getDistrictName(feature);
         layer.bindTooltip(districtName,{
             sticky:true,
@@ -84,26 +85,34 @@ const DistrictMap = () => {
 
     return (
         <MapContainer
-            center={position}
-            zoom={7}
-            scrollWheelZoom={true}
-            className="h-[600px] w-full rounded-lg"
-        >
+    center={position}
+    zoom={7}
+    scrollWheelZoom={true}
+    className="h-[600px] w-full rounded-lg"
+>
 
-            <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+    <TileLayer
+        attribution='&copy; OpenStreetMap contributors'
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+    />
+
+    {districtBoundaries && (
+        <>
+
+            <GeoJSON
+                data={districtBoundaries}
+                style={districtStyle}
+                onEachFeature={handleDistrict}
             />
 
-            {districtBoundaries && (
-                <>
-                    <GeoJSON data={districtBoundaries} style={districtStyle} onEachFeature={handleDistrict}/>
-                    <FitMapBounds data={districtBoundaries} />
-                </>
-                
-            )}
+            <MapController
+                districtBoundaries={districtBoundaries}
+            />
 
-        </MapContainer>
+        </>
+    )}
+
+</MapContainer>
     );
 };
 
