@@ -3,6 +3,8 @@ import { MapContainer, TileLayer, GeoJSON } from "react-leaflet";
 import { useDispatch, useSelector } from "react-redux";
 import FitMapBounds from "@/components/FitMapBounds";
 import MapController from "@/components/MapController";
+import WestBengalMask from "@/components/WestBengalMask";
+import OfficeMarkers from "@/components/OfficeMarkers";
 
 import { setSelectedDistrict } from "@/features/district/districtSlice";
 
@@ -84,36 +86,48 @@ const DistrictMap = () => {
 };
 
     return (
-        <MapContainer
-    center={position}
-    zoom={7}
-    scrollWheelZoom={true}
-    className="h-[600px] w-full rounded-lg"
->
+    <MapContainer
+         center={position}
+            zoom={7}
+            minZoom={6}
+            maxZoom={18}
+            zoomSnap={0.25}
+            zoomDelta={0.5}
+            maxBoundsViscosity={1.0}
+            scrollWheelZoom={true}
+            className="h-[800px] w-full rounded-lg"
+    >
 
-    <TileLayer
-        attribution='&copy; OpenStreetMap contributors'
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-    />
+        <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+            noWrap={true}
+        />
 
-    {districtBoundaries && (
-        <>
+        {districtBoundaries && (
+            <>
 
-            <GeoJSON
-                data={districtBoundaries}
-                style={districtStyle}
-                onEachFeature={handleDistrict}
-            />
+                <WestBengalMask
+                    districtBoundaries={districtBoundaries}
+                />
 
-            <MapController
-                districtBoundaries={districtBoundaries}
-            />
+                <GeoJSON
+                    data={districtBoundaries}
+                    style={districtStyle}
+                    onEachFeature={handleDistrict}
+                />
 
-        </>
-    )}
+                <MapController
+                    districtBoundaries={districtBoundaries}
+                />
 
-</MapContainer>
-    );
+
+                <OfficeMarkers />
+            </>
+        )}
+
+    </MapContainer>
+);
 };
 
 export default DistrictMap;

@@ -31,7 +31,7 @@ const MapController = ({ districtBoundaries }) => {
         if (bounds.isValid()) {
 
             map.flyToBounds(bounds, {
-                padding: [30, 30],
+                padding: [10, 10],
                 duration: 1.5,
                 maxZoom: 12
             });
