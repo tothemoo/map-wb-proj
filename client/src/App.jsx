@@ -1,5 +1,7 @@
 import DistrictMap from "@/components/DistrictMap";
 
+import DistrictSelector from "./components/DistrictSelector";
+
 import {
     Card,
     CardHeader,
@@ -10,6 +12,7 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { MapPin } from "lucide-react";
+import DistrictDetails from "./components/DistrictDetails";
 
 const App = () => {
     return (
@@ -34,6 +37,10 @@ const App = () => {
                 </p>
 
             </header>
+          
+            <div className="mb-6">
+              <DistrictSelector/>
+            </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
@@ -64,9 +71,7 @@ const App = () => {
                     </CardHeader>
 
                     <CardContent>
-                        <p className="text-sm text-slate-500">
-                            No district selected.
-                        </p>
+                        <DistrictDetails/>
                     </CardContent>
 
                 </Card>
