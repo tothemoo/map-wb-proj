@@ -4,9 +4,11 @@ import WestBengalMask from "@/components/WestBengalMask";
 import { useEffect, useState } from "react";
 import { GeoJSON, MapContainer, TileLayer } from "react-leaflet";
 import { useDispatch, useSelector } from "react-redux";
-
+import MapControls from "./MapControls";
 import { setSelectedDistrict } from "@/features/district/districtSlice";
 import useApiResponse from "@/hooks/useApiResponse";
+import MapLegend from "./MapLegend";
+
 
 const DistrictMap = () => {
   const dispatch = useDispatch();
@@ -66,6 +68,8 @@ const DistrictMap = () => {
   return (
     <MapContainer
       center={position}
+      attributionControl={false}
+      zoomControl={false}
       zoom={7}
       minZoom={6}
       maxZoom={18}
@@ -73,7 +77,7 @@ const DistrictMap = () => {
       zoomDelta={0.5}
       maxBoundsViscosity={1.0}
       scrollWheelZoom={true}
-      className="h-[400px] md:h-[500px] w-full rounded-md"
+      className="h-full w-full rounded-md"
     >
       {error && (
         <div className="flex h-[400px] md:h-[500px] flex-col items-center justify-center gap-3">
@@ -101,6 +105,10 @@ const DistrictMap = () => {
               <MapController districtBoundaries={data} />
 
               <OfficeMarkers />
+
+              <MapControls districtBoundaries={data} />
+
+              <MapLegend />
             </>
           )}
         </>

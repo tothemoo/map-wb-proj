@@ -1,91 +1,177 @@
-import DistrictDetails from "@/components/DistrictDetails";
 import DistrictMap from "@/components/DistrictMap";
 import DistrictSelector from "@/components/DistrictSelector";
-import OfficeDetails from "@/components/OfficeDets";
+import DistrictDetails from "@/components/DistrictDetails";
+import OfficeDetails from "./components/OfficeDets";
+import PageHeader from "@/components/PageHeader";
+import StatisticsCards from "./components/StatisticsCards";
 
-import { useSelector } from "react-redux";
+import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import FilterBar from "@/components/FilterBar";
+import OfficeDirectory from "@/components/OfficeDirectory";
+import { offices } from "@/data/offices";
+import { clearSelectedDistrict } from "@/features/district/districtSlice";
+
 
 import {
   Card,
-  CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
+  CardDescription,
+  CardContent
 } from "@/components/ui/card";
 
-import { Badge } from "@/components/ui/badge";
-import { MapPin } from "lucide-react";
-
 const App = () => {
+
   const selectedOfficeId = useSelector(
-    (state) => state.district.selectedOfficeId,
+    (state) => state.district.selectedOfficeId
   );
 
+  const dispatch = useDispatch();
+
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const [officeType, setOfficeType] = useState("All");
+
+  const selectedDistrict = useSelector(
+    (state) => state.district.selectedDistrict
+  );
+
+  const filteredOffices = offices.filter((office) => {
+
+    const query = searchQuery.toLowerCase().trim();
+
+    const matchesSearch =
+      office.name.toLowerCase().includes(query) ||
+      office.district.toLowerCase().includes(query);
+
+    const matchesType =
+      officeType === "All" ||
+      office.type === officeType;
+
+    const matchesDistrict =
+      !selectedDistrict ||
+      office.district === selectedDistrict;
+
+    return (
+      matchesSearch &&
+      matchesType &&
+      matchesDistrict
+    );
+
+  });
+
+  const handleReset = () => {
+
+    setSearchQuery("");
+
+    setOfficeType("All");
+
+    dispatch(clearSelectedDistrict());
+
+  };
+
   return (
-    <div className="min-h-screen bg-slate-100">
-      <main className="max-w-[1280px] mx-auto px-6 py-10">
-        {/* Header */}
+    <div className="min-h-screen bg-white">
 
-        <header className="mb-6">
-          <div className="flex items-center gap-2">
-            <MapPin className="text-blue-600" />
+      <main className="max-w-[1400px] mx-auto px-4 md:px-6 py-8">
 
-            <h1 className="text-3xl font-bold">Districts of Bengal</h1>
+        <PageHeader />
 
-            <Badge>West Bengal</Badge>
-          </div>
 
-          <p className="mt-2 text-slate-500 text-sm">
-            Explore districts and locate offices across West Bengal
-          </p>
-        </header>
 
-        {/* District Selector */}
+        {/* Filter Section */}
 
-        <div className="mb-5">
-          <DistrictSelector />
-        </div>
+        <Card className="rounded-lg shadow-sm mb-4 py-3">
 
-        {/* Main Layout */}
+          <CardContent>
+            <FilterBar
+              searchQuery={searchQuery}
+              setSearchQuery={setSearchQuery}
+              officeType={officeType}
+              setOfficeType={setOfficeType}
+              resultCount={filteredOffices.length}
+              onReset={handleReset}
+            />
+          </CardContent>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 items-stretch">
-          {/* Map Container */}
+        </Card>
 
-          <Card className="lg:col-span-3 rounded-xl shadow-sm">
-            <CardHeader>
-              <CardTitle>Interactive Map</CardTitle>
+        <StatisticsCards />
 
-              <CardDescription>Explore West Bengal</CardDescription>
-            </CardHeader>
+        {/* Main Content */}
 
-            <CardContent>
-              <DistrictMap />
-            </CardContent>
-          </Card>
+        <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-4 items-stretch">
 
-          {/* Information Container */}
+          {/* Left Panel */}
 
-          <Card className="lg:col-span-2 rounded-xl shadow-sm">
-            <CardHeader>
-              <CardTitle>
-                {selectedOfficeId
-                  ? "Office Information"
-                  : "District Information"}
+          <Card className="min-w-0 lg:h-[560px] rounded-lgshadow-sm gap-3 py-0 overflow-hidden">
+
+            <CardHeader className="bg-slate-50 border-b px-4 py-3">
+
+              <CardTitle className="text-sm font-semibold">
+                District & Office Directory
               </CardTitle>
 
-              <CardDescription>
-                {selectedOfficeId
-                  ? "Details of the selected office"
-                  : "Select a district to view its details"}
+              <CardDescription className="text-xs">
+                Select an office to view its geographical location
               </CardDescription>
+
             </CardHeader>
 
-            <CardContent>
-              {selectedOfficeId ? <OfficeDetails /> : <DistrictDetails />}
+            <CardContent className="flex-1 min-h-0
+    overflow-y-auto px-3 pb-3">
+
+              <OfficeDirectory
+                key={JSON.stringify([
+                  searchQuery,
+                  officeType,
+                  selectedDistrict
+                ])}
+                offices={filteredOffices}
+              />
+
+              <div className="border-t mt-4 pt-4">
+
+                {selectedOfficeId
+                  ? <OfficeDetails />
+                  : <DistrictDetails />
+                }
+
+              </div>
+
             </CardContent>
+
           </Card>
+
+          {/* Right Panel */}
+
+          <Card className="min-w-0 h-[560px] rounded-lg shadow-sm gap-3 py-0 overflow-hidden">
+
+            <CardHeader className="bg-slate-50 border-b px-4 py-3">
+
+              <CardTitle className="text-sm font-semibold">
+                West Bengal Geographical Map
+              </CardTitle>
+
+              <CardDescription className="text-xs">
+                Zoom, pan or select a district to explore offices
+              </CardDescription>
+
+            </CardHeader>
+
+            <CardContent className="flex-1 min-h-0 px-3 pb-3">
+
+              <DistrictMap />
+
+            </CardContent>
+
+          </Card>
+
         </div>
+
       </main>
+
     </div>
   );
 };
